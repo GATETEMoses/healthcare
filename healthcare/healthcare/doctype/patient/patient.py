@@ -34,6 +34,16 @@ class Patient(Document):
 	def validate(self):
 		self.set_full_name()
 		self.validate_dob()
+		self.patient_id_set = int(bool(self.uid))
+		if self.dob:
+			self.manual_dob = 1
+			self.estimated_birth_year = None
+		elif self.estimated_birth_year:
+			if not 1 <= self.estimated_birth_year <= getdate().year:
+				frappe.throw(_("Enter a valid estimated year of birth."))
+			self.manual_dob = 0
+		if sum(cint(row.is_default) for row in self.insurances) > 1:
+			frappe.throw(_("Select only one default insurance provider."))
 		self.flags.is_new_doc = self.is_new()
 		self.flags.existing_customer = self.is_new() and bool(self.customer)
 

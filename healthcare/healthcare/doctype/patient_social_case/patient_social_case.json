@@ -1,0 +1,29 @@
+{
+ "doctype": "DocType",
+ "module": "Healthcare",
+ "name": "Patient Social Case",
+ "istable": 1,
+ "editable_grid": 1,
+ "fields": [
+  {
+   "fieldname": "date",
+   "label": "Date",
+   "fieldtype": "Date",
+   "default": "Today",
+   "in_list_view": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "reasons",
+   "label": "Reasons",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "reqd": 1
+  }
+ ],
+ "field_order": [
+  "date",
+  "reasons"
+ ],
+ "permissions": []
+}

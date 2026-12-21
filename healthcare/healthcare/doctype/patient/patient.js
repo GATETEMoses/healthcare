@@ -144,3 +144,66 @@ let invoice_registration = function (frm) {
 		}
 	});
 };
+
+// Rwanda 3.0.4 (npm), see public/rwanda.LICENSE.
+const residenceFields = ['province', 'district', 'sector', 'cell', 'village'];
+let residenceData;
+
+async function updateResidence(frm) {
+	if (!residenceData) {
+		residenceData = fetch('/assets/healthcare/rwanda.json')
+			.then(response => response.json())
+			.catch(() => {
+				residenceData = null;
+				frappe.msgprint(__('Could not load residence options. Please reload the form.'));
+			});
+	}
+	let locations = await residenceData;
+	if (!locations) return;
+	for (const key of residenceFields) {
+		const choices = Array.isArray(locations) ? locations : Object.keys(locations || {});
+		frm.set_df_property(key, 'options', ['', ...choices].join('\n'));
+		frm.toggle_enable(key, choices.length > 0);
+		locations = locations?.[frm.doc[key]];
+	}
+}
+
+function updateIdentification(frm) {
+	frm.toggle_enable('uid', !!frm.doc.go_manual);
+	frm.set_df_property('patient_id_set', 'description', frm.doc.uid ? __('Identification recorded') : '');
+}
+
+frappe.ui.form.on('Patient', {
+	before_load(frm) {
+		// Keep saved selections available until the location data arrives.
+		for (const key of residenceFields) {
+			frm.fields_dict[key].df.options = ['', frm.doc[key] || ''].join('\n');
+		}
+	},
+	refresh(frm) {
+		updateIdentification(frm);
+		frm.toggle_display('dob', !!frm.doc.manual_dob || !!frm.doc.dob);
+		return updateResidence(frm);
+	},
+	go_manual: updateIdentification,
+	uid(frm) {
+		return frm.set_value('patient_id_set', frm.doc.uid ? 1 : 0);
+	},
+	manual_dob(frm) {
+		if (frm.doc.dob && !frm.doc.manual_dob) {
+			frappe.msgprint(__('Clear the date of birth before entering an estimated year.'));
+			return frm.set_value('manual_dob', 1);
+		}
+		frm.toggle_display('dob', !!frm.doc.manual_dob);
+		if (frm.doc.manual_dob) return frm.set_value('estimated_birth_year', null);
+	},
+});
+
+residenceFields.slice(0, -1).forEach((field, index) => {
+	frappe.ui.form.on('Patient', field, async function (frm) {
+		for (const child of residenceFields.slice(index + 1)) {
+			if (frm.doc[child]) await frm.set_value(child, '');
+		}
+		await updateResidence(frm);
+	});
+});

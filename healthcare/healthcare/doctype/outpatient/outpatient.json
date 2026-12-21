@@ -1,0 +1,217 @@
+{
+ "autoname": "format:OPD-{YYYY}-{#####}",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "patient_details",
+  "patient",
+  "patient_name",
+  "dob",
+  "sex",
+  "mobile",
+  "visit_column",
+  "visit_time",
+  "practitioner",
+  "status",
+  "consultation",
+  "complaint",
+  "history",
+  "examination",
+  "diagnosis",
+  "investigation_tab",
+  "investigations",
+  "treatment_tab",
+  "treatments",
+  "consumables_tab",
+  "consumables",
+  "discharge",
+  "discharge_time",
+  "discharge_summary",
+  "follow_up"
+ ],
+ "fields": [
+  {
+   "fieldname": "patient_details",
+   "fieldtype": "Tab Break",
+   "label": "Patient Details",
+   "options": null
+  },
+  {
+   "fieldname": "patient",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Patient",
+   "options": "Patient",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "patient.patient_name",
+   "fieldname": "patient_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Patient Name",
+   "options": null,
+   "read_only": 1
+  },
+  {
+   "fetch_from": "patient.dob",
+   "fieldname": "dob",
+   "fieldtype": "Date",
+   "label": "Date of Birth",
+   "options": null,
+   "read_only": 1
+  },
+  {
+   "fetch_from": "patient.sex",
+   "fieldname": "sex",
+   "fieldtype": "Link",
+   "label": "Gender",
+   "options": "Gender",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "patient.mobile",
+   "fieldname": "mobile",
+   "fieldtype": "Data",
+   "label": "Mobile",
+   "options": null,
+   "read_only": 1
+  },
+  {
+   "fieldname": "visit_column",
+   "fieldtype": "Column Break",
+   "label": "",
+   "options": null
+  },
+  {
+   "default": "Now",
+   "fieldname": "visit_time",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Visit Date and Time",
+   "options": null,
+   "reqd": 1
+  },
+  {
+   "fieldname": "practitioner",
+   "fieldtype": "Link",
+   "label": "Practitioner",
+   "options": "Healthcare Practitioner",
+   "reqd": 1
+  },
+  {
+   "default": "Open",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Open\nDischarged",
+   "reqd": 1
+  },
+  {
+   "fieldname": "consultation",
+   "fieldtype": "Tab Break",
+   "label": "Consultation",
+   "options": null
+  },
+  {
+   "fieldname": "complaint",
+   "fieldtype": "Small Text",
+   "label": "Presenting Complaint",
+   "options": null
+  },
+  {
+   "fieldname": "history",
+   "fieldtype": "Small Text",
+   "label": "History",
+   "options": null
+  },
+  {
+   "fieldname": "examination",
+   "fieldtype": "Small Text",
+   "label": "Examination Findings",
+   "options": null
+  },
+  {
+   "fieldname": "diagnosis",
+   "fieldtype": "Small Text",
+   "label": "Diagnosis",
+   "options": null
+  },
+  {
+   "fieldname": "investigation_tab",
+   "fieldtype": "Tab Break",
+   "label": "Investigations",
+   "options": null
+  },
+  {
+   "fieldname": "investigations",
+   "fieldtype": "Table",
+   "label": "Investigations",
+   "options": "Outpatient Investigation"
+  },
+  {
+   "fieldname": "treatment_tab",
+   "fieldtype": "Tab Break",
+   "label": "Treatment",
+   "options": null
+  },
+  {
+   "fieldname": "treatments",
+   "fieldtype": "Table",
+   "label": "Treatments",
+   "options": "Outpatient Treatment"
+  },
+  {
+   "fieldname": "consumables_tab",
+   "fieldtype": "Tab Break",
+   "label": "Consumables",
+   "options": null
+  },
+  {
+   "fieldname": "consumables",
+   "fieldtype": "Table",
+   "label": "Consumables",
+   "options": "Outpatient Consumable"
+  },
+  {
+   "fieldname": "discharge",
+   "fieldtype": "Tab Break",
+   "label": "Discharge",
+   "options": null
+  },
+  {
+   "fieldname": "discharge_time",
+   "fieldtype": "Datetime",
+   "label": "Discharge Date and Time",
+   "mandatory_depends_on": "eval:doc.status=='Discharged'",
+   "options": null
+  },
+  {
+   "fieldname": "discharge_summary",
+   "fieldtype": "Small Text",
+   "label": "Discharge Summary",
+   "options": null
+  },
+  {
+   "fieldname": "follow_up",
+   "fieldtype": "Small Text",
+   "label": "Follow-up Instructions",
+   "options": null
+  }
+ ],
+ "module": "Healthcare",
+ "name": "Outpatient",
+ "permissions": [
+  {
+   "create": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Physician",
+   "write": 1
+  }
+ ],
+ "title_field": "patient_name",
+ "track_changes": 1
+}

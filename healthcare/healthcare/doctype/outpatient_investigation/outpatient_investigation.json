@@ -1,0 +1,38 @@
+{
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "investigation",
+  "result",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "investigation",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Investigation",
+   "options": null,
+   "reqd": 1
+  },
+  {
+   "fieldname": "result",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Result",
+   "options": null
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Notes",
+   "options": null
+  }
+ ],
+ "istable": 1,
+ "module": "Healthcare",
+ "name": "Outpatient Investigation",
+ "permissions": []
+}

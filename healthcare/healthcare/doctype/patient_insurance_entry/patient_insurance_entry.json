@@ -1,0 +1,28 @@
+{
+ "doctype": "DocType",
+ "module": "Healthcare",
+ "name": "Patient Insurance Entry",
+ "istable": 1,
+ "editable_grid": 1,
+ "fields": [
+  {
+   "fieldname": "insurance_provider",
+   "label": "Insurance Provider",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "is_default",
+   "label": "Is Default",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "reqd": 0
+  }
+ ],
+ "field_order": [
+  "insurance_provider",
+  "is_default"
+ ],
+ "permissions": []
+}
