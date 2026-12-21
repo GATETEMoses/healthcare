@@ -1,5 +1,7 @@
 {
+ "actions": [],
  "autoname": "format:OPD-{YYYY}-{#####}",
+ "creation": "2026-12-14 16:08:17.265083",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -33,8 +35,7 @@
   {
    "fieldname": "patient_details",
    "fieldtype": "Tab Break",
-   "label": "Patient Details",
-   "options": null
+   "label": "Patient Details"
   },
   {
    "fieldname": "patient",
@@ -50,7 +51,6 @@
    "fieldtype": "Data",
    "in_list_view": 1,
    "label": "Patient Name",
-   "options": null,
    "read_only": 1
   },
   {
@@ -58,7 +58,6 @@
    "fieldname": "dob",
    "fieldtype": "Date",
    "label": "Date of Birth",
-   "options": null,
    "read_only": 1
   },
   {
@@ -74,14 +73,11 @@
    "fieldname": "mobile",
    "fieldtype": "Data",
    "label": "Mobile",
-   "options": null,
    "read_only": 1
   },
   {
    "fieldname": "visit_column",
-   "fieldtype": "Column Break",
-   "label": "",
-   "options": null
+   "fieldtype": "Column Break"
   },
   {
    "default": "Now",
@@ -89,7 +85,6 @@
    "fieldtype": "Datetime",
    "in_list_view": 1,
    "label": "Visit Date and Time",
-   "options": null,
    "reqd": 1
   },
   {
@@ -105,44 +100,38 @@
    "fieldtype": "Select",
    "in_list_view": 1,
    "label": "Status",
-   "options": "Open\nDischarged",
+   "options": "Open\npending\nDischarged",
    "reqd": 1
   },
   {
    "fieldname": "consultation",
    "fieldtype": "Tab Break",
-   "label": "Consultation",
-   "options": null
+   "label": "Consultation"
   },
   {
    "fieldname": "complaint",
    "fieldtype": "Small Text",
-   "label": "Presenting Complaint",
-   "options": null
+   "label": "Presenting Complaint"
   },
   {
    "fieldname": "history",
    "fieldtype": "Small Text",
-   "label": "History",
-   "options": null
+   "label": "History"
   },
   {
    "fieldname": "examination",
    "fieldtype": "Small Text",
-   "label": "Examination Findings",
-   "options": null
+   "label": "Examination Findings"
   },
   {
    "fieldname": "diagnosis",
    "fieldtype": "Small Text",
-   "label": "Diagnosis",
-   "options": null
+   "label": "Diagnosis"
   },
   {
    "fieldname": "investigation_tab",
    "fieldtype": "Tab Break",
-   "label": "Investigations",
-   "options": null
+   "label": "Investigations"
   },
   {
    "fieldname": "investigations",
@@ -153,8 +142,7 @@
   {
    "fieldname": "treatment_tab",
    "fieldtype": "Tab Break",
-   "label": "Treatment",
-   "options": null
+   "label": "Treatment"
   },
   {
    "fieldname": "treatments",
@@ -165,8 +153,7 @@
   {
    "fieldname": "consumables_tab",
    "fieldtype": "Tab Break",
-   "label": "Consumables",
-   "options": null
+   "label": "Consumables"
   },
   {
    "fieldname": "consumables",
@@ -177,31 +164,32 @@
   {
    "fieldname": "discharge",
    "fieldtype": "Tab Break",
-   "label": "Discharge",
-   "options": null
+   "label": "Discharge"
   },
   {
    "fieldname": "discharge_time",
    "fieldtype": "Datetime",
    "label": "Discharge Date and Time",
-   "mandatory_depends_on": "eval:doc.status=='Discharged'",
-   "options": null
+   "mandatory_depends_on": "eval:doc.status=='Discharged'"
   },
   {
    "fieldname": "discharge_summary",
    "fieldtype": "Small Text",
-   "label": "Discharge Summary",
-   "options": null
+   "label": "Discharge Summary"
   },
   {
    "fieldname": "follow_up",
    "fieldtype": "Small Text",
-   "label": "Follow-up Instructions",
-   "options": null
+   "label": "Follow-up Instructions"
   }
  ],
+ "links": [],
+ "modified": "2026-12-21 11:34:52.004934",
+ "modified_by": "Administrator",
  "module": "Healthcare",
  "name": "Outpatient",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
  "permissions": [
   {
    "create": 1,
@@ -212,6 +200,10 @@
    "write": 1
   }
  ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
  "title_field": "patient_name",
  "track_changes": 1
 }
